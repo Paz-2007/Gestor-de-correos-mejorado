@@ -7,6 +7,7 @@ export class Estadisticas {
         return correos.map(correo => correo.getAsunto()); //map:misma cantidad de elementos, pero de otro tipo
     }
     
+    // FILTER
     public filtrarCorreos(correos: ICorreo[], condicion: (correo: ICorreo) => boolean): ICorreo[] { //recibe la condicion como funcion
         return correos.filter(condicion); //filter: se queda solo con los correos para los que la condicion da true
     }
@@ -21,7 +22,8 @@ export class Estadisticas {
     }
     // REDUCE: cuenta cuantos correos envio cada remitente.
     // Utiliza un Map donde la clave es el email y el valor es la cantidad.
-    public contarPorRemitente(correos: ICorreo[]): Map<string, number> { // email remitente devuelve cantidad de correos de ese remitente
+    public contarPorRemitente(correos: ICorreo[]): Map<string, number> { 
+        // email remitente devuelve cantidad de correos de ese remitente
         return correos.reduce((conteo, correo) => {
             // Obtiene el email del remitente del correo actuaL
             const email = correo.getRemitente().getEmail(); //de quien es este correo

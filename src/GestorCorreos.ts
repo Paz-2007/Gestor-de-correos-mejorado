@@ -12,8 +12,10 @@ import { IBuscador } from './IBuscador';
 // Administra los correos enviados
 export class GestorCorreos {
 
+    // Inyeccion de dependencias
+    // Recibimos un objeto que cumple con la interfaz IBuscador
     constructor(buscador: IBuscador = new Buscador()) {
-    this._buscador = buscador;
+    this._buscador = buscador; //guarda la dependencia para usarla en los metodos de esta clase
     }
 
     private readonly _entradas = new Map<string, BandejaEntrada>();
@@ -200,6 +202,9 @@ export class GestorCorreos {
         return this._buscador.buscarEnEntrada(entrada, texto);
     }
 
+    // Delegamos la búsqueda en el buscador inyectado
+    // GestorCorreos no implementa el algoritmo de búsqueda,
+    // sino que utiliza la dependencia almacenada en _buscador
     public buscarCorreos(correos: ICorreo[], texto: string): ICorreo[] {
         return this._buscador.buscarCorreos(correos, texto);
     }
